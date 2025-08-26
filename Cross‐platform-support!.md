@@ -1,4 +1,3 @@
-# Cross-platform support
 The same jar can be used for Velocity, BungeeCord, Paper and Folia. Forks of those softwares should work toom like Purpur (Paper close).
 
 ## Limits
