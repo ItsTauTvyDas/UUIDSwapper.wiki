@@ -1,4 +1,4 @@
-The same jar can be used for Velocity, BungeeCord, Paper and Folia. Forks should work too, like Purpur (Paper close).
+The same jar can be used for Velocity, BungeeCord, Paper and Folia. Forks should work too, like Purpur (Paper fork).
 
 ## Supported minimum versions
 | Software    | Min. Version | Technical description on why                                                                                                                                                                                                        |
