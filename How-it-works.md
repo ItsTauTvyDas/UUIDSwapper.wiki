@@ -154,9 +154,9 @@ Online authentication - request services to get player's UUID (unique id) or onl
   * check if saving to the database is enabled, save if so
   * if UUID was fetched before, print ISM `Unique ID successfully fetched for %s => %s (took %s/%sms)`
   * mark the player acceptable to joining
+  * if unexpected error occurs during all above processes, check fallback `ON_UNKNOWN_ERROR` and break(?) (`UnknownErrorDisconnectMessage`)
 * end of fetching services
 * if disconnect message was not defined by any errors (or was not set in the configuration), `DefaultDisconnectMessage` is used
 * if even that message is not set... oh well, a generic translatable disconnect message is sent to the player (`Disconnected`)
 * if a disconnect message was NOT set by any service or response handler, allow player to join
 * if fallback service was used (assuming main one failed), remember the service for time set in the configuration (`fallback-service-remember-time`).
-* IF SOMETHING UNEXPECTED HAPPENS, check fallback `ON_UNKNOWN_ERROR` and break(?) (`UnknownErrorDisconnectMessage`) 
