@@ -42,14 +42,14 @@ Online authentication - request services to get player's UUID (unique id) or onl
 * This is a pseudocode, but in Markdown showing how service fetching works behind the code, yes I had the dedication to write it all.
 * This also shows where what specific placeholders are available, keep in mind that these placeholders are only available in response handlers!
 
-<small>I wonder if someone is going to read this all...</small>
+I wonder if someone is going to read this all...
 
 ### Some notes
 
 * ISM — if can send a normal message (configurable).
 * ISEM — if can send an error message (configurable).
 * ISDM — if can send a debug message (configurable).
-* break() — breaks the loop or skip to the next (fallback) service. If it breaks, then player is disconnected with a message defined near `break(?)`.
+* break(?) — breaks the loop or skip to the next (fallback) service. If it breaks, then player is disconnected with a message defined near `break(?)`.
 * Each "check fallback" also checks for handlers `PRE_FALLBACK_USE` and can also possibly break the loop (for example, if handler defined that player is allowed to join).
 * Services are looped through to find a correct service that works for getting player's online unique ID (properties too if needed).
 * If any fallback check (e.g. `ON_SERVICE_RATE_LIMITED`) is disabled (not in the list in configuration), player will get disconnected.
