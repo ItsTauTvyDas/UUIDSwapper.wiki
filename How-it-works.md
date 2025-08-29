@@ -37,6 +37,11 @@ Online authentication - request services to get player's UUID (unique id) or onl
 
 ## Internal workings
 
+### What is this long text?
+
+* This is a pseudocode, but in Markdown showing how service fetching works behind the code, yes I had the dedication to write it all.
+* This also shows where what specific placeholders are available, keep in mind that these placeholders are only available in response handlers!
+
 ### Some notes
 
 * ISM — if can send a normal message (configurable).
@@ -49,7 +54,7 @@ Online authentication - request services to get player's UUID (unique id) or onl
 * On every error occurrence, placeholders `{error.class}` (package and class name), `{error.message}` and `{error.class-name}` are going to be available.
 * What is `%s`? It's a placeholder(s) for specific value. (I'm too lazy to explain what each `%s` is, in some places it's clear, also you can compare those message to your console output.  
 
-### Below is pseudo-code-like explanation of how everything works 
+### Below is a pseudo-code-like explanation of how everything works 
 
 * prepare a service list (main + fallbacks), uses configuration's `use-service` and `fallback-services` but combined 
 * check for the last successful service used if any and modify service list
