@@ -42,6 +42,8 @@ Online authentication - request services to get player's UUID (unique id) or onl
 * This is a pseudocode, but in Markdown showing how service fetching works behind the code, yes I had the dedication to write it all.
 * This also shows where what specific placeholders are available, keep in mind that these placeholders are only available in response handlers!
 
+<small>I wonder if someone is going to read this all...</small>
+
 ### Some notes
 
 * ISM — if can send a normal message (configurable).
@@ -67,7 +69,7 @@ Online authentication - request services to get player's UUID (unique id) or onl
   * if service doesn't have defined JSON path to UUID (unique ID) or properties, skip to the next service
   * if service is rate-limited
     * print ISEM `Service got rate-limited!`
-    * check fallback `ON_SERVICE_RATE_LIMITED` and break(?)
+    * check fallback `ON_SERVICE_RATE_LIMITED` and break(?) (`RateLimitedDisconnectMessage`)
   * initiating service fetching
   * placeholder `{username}` is available
   * placeholder `{uuid}` is available
@@ -76,10 +78,11 @@ Online authentication - request services to get player's UUID (unique id) or onl
   * placeholder `{max-timeout}` is available (value from configuration)
   * placeholder `{min-timeout}` is available (value from configuration)
   * build request
-    * if timeout is below min-timeout, check fallback `ON_SERVICE_TIMEOUT`, break(?) (`TimeoutDisconnectMessage`)
+    * if timeout is below min-timeout, immediately disconnect the player with message `TimeoutDisconnectMessage` as there is not enough execution time left for this and other services!
     * formula for `timeout is below min-timeout`:
       * `totalExecutionTime` - incremental number, how much time it took for previous services to fetch data 
       * `(maxTimeout - totalExecutionTime) <= minTimeout`
+      * execution max time is calculated to not time out the player because some service took TOO long to fetch!
     * handle `PRE_REQUEST` response event
     * send request to the service's endpoint
     * if an error occurred
@@ -140,7 +143,7 @@ Online authentication - request services to get player's UUID (unique id) or onl
       * try parsing JSON, if an error occurred, print ISEM `Failed to parse JSON from properties service!` and switch to fallback sub-service
       * try getting properties from the JSON, either check for a list of properties or for one property
       * if it's not a list and not a JSON object, print `Invalid JSON`
-      * if an error occurred during properties list building, print ISEM `Failed to get profile's properties! (Invalid properties?)`
+      * if an error occurred during property list building, print ISEM `Failed to get profile's properties! (Invalid properties?)`
       * PROPERTIES ARE RETURNED IF NO ERRORS OCCURRED
       * final checks
         * if properties were successfully retrieved, print ISM `Properties successfully fetched for %s (took %s/%sms)`
@@ -156,3 +159,4 @@ Online authentication - request services to get player's UUID (unique id) or onl
 * if even that message is not set... oh well, a generic translatable disconnect message is sent to the player (`Disconnected`)
 * if a disconnect message was NOT set by any service or response handler, allow player to join
 * if fallback service was used (assuming main one failed), remember the service for time set in the configuration (`fallback-service-remember-time`).
+* IF SOMETHING UNEXPECTED HAPPENS, check fallback `ON_UNKNOWN_ERROR` and break(?) (`UnknownErrorDisconnectMessage`) 
