@@ -1,50 +1,13 @@
-# Online authentication
-Online authentication - request services to get player's UUID (unique id) or online properties, player can get disconnected if something fails, unless response handlers are specified in the service's configuration.
+# Internal workings
 
-## Configuration
-
-
-| JSON path                                              | Description                                                                                        |
-|--------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| enabled                                                | Should online authentication be enabled                                                            |
-| use-service                                            | Which service to use                                                                               |
-| fallback-services                                      | Which services to use next (in order) if above one fails                                           |
-| fallback-service-remember-time                         | For how much time should last used successful service be remembered                                |
-| max-timeout                                            | Max timeout for all requests summed up                                                             |
-| min-timeout                                            | Min timeout for a single request                                                                   |
-| check-for-online-uuid                                  | Check if player connects with online UUID (skips service requests)                                 |
-| send-messages-to-console                               | Send plugin messages to console (e.g. successfully fetched)                                        |
-| send-error-messages-to-console                         | Send plugin error messages                                                                         |
-| service-connection-throttle                            | Connection throttle                                                                                |
-| service-connection-throttled-message                   | Connection throttled message                                                                       |
-| caching.enabled                                        | Should fetched player data                                                                         |
-| caching.keep-time                                      | How much time should cache be kept                                                                 |
-| service-defaults                                       | Everything that is defined here will be copied over all services (unless they override that value) |
-| service-defaults.expect-status-code                    | Expected service's returned status code                                                            |
-| service-defaults.default-disconnect-message            | Default disconnect message                                                                         |
-| service-defaults.bad-uuid-disconnect-message           | Bad UUID disconnect message                                                                        |
-| service-defaults.connection-error-disconnect-message   | Service connection error disconnect message                                                        |
-| service-defaults.service-bad-status-disconnect-message | Service returned unexpected status code disconnect message                                         |
-| service-defaults.unknown-error-disconnect-message      | Unknown (internal) error disconnect message                                                        |
-| service-defaults.service-timeout-disconnect-message    | Service timeout disconnect message                                                                 |
-| service-defaults.timeout                               | Timeout for service request                                                                        |
-| service-defaults.debug                                 | Show debug messages                                                                                |
-| service-defaults.allow-caching                         | Should fetched player data be cached                                                               |
-| service-defaults.use-fallbacks                         | When to use fallbacks (instant disconnect otherwise)                                               |
-| service-defaults.headers                               | Headers to send (map)                                                                              |
-| service-defaults.query-data                            | Query parameters to apply before request (map)                                                     |
-| service-defaults.post-data                             | Post parameters to apply before request (map)                                                      |
-
-## Internal workings
-
-### What is this long text?
+## What is this long text?
 
 * This is a pseudocode, but in Markdown showing how service fetching works behind the code, yes I had the dedication to write it all.
 * This also shows where what specific placeholders are available, keep in mind that these placeholders are only available in response handlers!
 
 I wonder if someone is going to read this all...
 
-### Some notes
+## Some notes
 
 * ISM — if can send a normal message (configurable).
 * ISEM — if can send an error message (configurable).
@@ -56,7 +19,7 @@ I wonder if someone is going to read this all...
 * On every error occurrence, placeholders `{error.class}` (package and class name), `{error.message}` and `{error.class-name}` are going to be available.
 * What is `%s`? It's a placeholder(s) for specific value. (I'm too lazy to explain what each `%s` is, in some places it's clear, also you can compare those message to your console output.  
 
-### Below is a pseudo-code-like explanation of how everything works 
+## Below is a pseudo-code-like explanation of how everything works 
 
 * prepare a service list (main + fallbacks), uses configuration's `use-service` and `fallback-services` but combined 
 * check for the last successful service used if any and modify service list
