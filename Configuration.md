@@ -8,32 +8,67 @@ This only works on paper and velocity!
 # Database Configuration
 Database is used for caching fetched player data.
 
-| Option  | Description                                                                            |
-|---------|----------------------------------------------------------------------------------------|
-| enabled | Should database be enabled                                                             |
-| driver  | Which driver to use from `drivers` array                                               |
-| debug   | Should debug message to console be enabled (shows when connection was open/close etc.) |
-| drivers | Driver definitions, defaults (built-in) are provided by default                        |
+| Option  | Description                                                                                                                                                                                                                                                                                    |
+|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| enabled | Should database be enabled                                                                                                                                                                                                                                                                     |
+| driver  | Which driver to use from `drivers` array                                                                                                                                                                                                                                                       |
+| debug   | Should debug message to console be enabled (shows when connection was open/close etc.)                                                                                                                                                                                                         |
+| drivers | Defined drivers implementations ([SQLiteImplementation](#database-driver-sqlite-implementation), [JsonImplementation](#database-driver-json-implementation), [MemoryCacheImplementation](#database-driver-memory-cache-implementation))                                                        |
+
+# (Database Driver) SQLite Implementation
+SQLite (JDBC) file-based driver to use for caching player data. The driver is not bundled with the plugin but you have the ability to automatically download it and load it.
+
+| Option            | Description                                                                                                                                                                            |
+|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name              | Name of the driver                                                                                                                                                                     |
+| class             | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
+| timeout           | Driver's connection timeout                                                                                                                                                            |
+| keep-open-time    | For how much time in seconds driver's connection should be open                                                                                                                        |
+| timer-repeat-time | Internal timer's update frequency in seconds for checking keep-open-time                                                                                                               |
+| download-driver   | Should SQLite driver be downloaded                                                                                                                                                     |
+| download-url      | Download URL to download driver from                                                                                                                                                   |
+| file              | File to store SQLite database                                                                                                                                                          |
+| args              | SQLite arguments                                                                                                                                                                       |
+
+# (Database Driver) JSON Implementation
+JSON file-based driver to use for caching player data.
+
+| Option        | Description                                                                                                                                                                            |
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name          | Name of the driver                                                                                                                                                                     |
+| class         | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
+| split         | Should driver make a directory to stone each player in their own JSON file                                                                                                             |
+| keep-loaded   | Should JSON be **always** loaded                                                                                                                                                       |
+| beautify-json | Should JSON be saved as beautified                                                                                                                                                     |
+| file-name     | File to store JSON. If `split` is enabled and no {original-uuid} is defined, the UUID will be prefixed with a dot after it                                                             |
+
+# (Database Driver) Memory Cache Implementation
+Memory-based driver to use for caching player data. No configuration needed for this.
+
+| Option | Description                                                                                                                                                                            |
+|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name   | Name of the driver                                                                                                                                                                     |
+| class  | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
 
 # Online Authentication Configuration
 Request services to get player's UUID (unique id) or online properties, player can get disconnected if something fails, unless response handlers are specified in the service's configuration.
 
-| Option                                                                                          | Description                                                                                                                         |
-|-------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| enabled                                                                                         | Should online authentication be enabled                                                                                             |
-| use-service                                                                                     | Which service to use                                                                                                                |
-| fallback-services                                                                               | Which services to use next (in order) if above one fails (`array`)                                                                  |
-| fallback-service-remember-time                                                                  | For how much time should last used successful service be remembered                                                                 |
-| max-timeout                                                                                     | Max timeout for all requests summed up (-1 to disable)                                                                              |
-| min-timeout                                                                                     | Min timeout for a single request (0 to disable)                                                                                     |
-| check-for-online-unique-id                                                                      | Check if player connects with online UUID (skips service requests). This works by comparing generated offline UUID to player's UUID |
-| send-messages-to-console                                                                        | Send plugin messages to console (e.g., when successfully fetched)                                                                   |
-| send-error-messages-to-console                                                                  | Send plugin error messages                                                                                                          |
-| service-connection-throttle                                                                     | How much time to wait before requesting already used service                                                                        |
-| service-connection-throttled-message                                                            | Connection throttled disconnect message                                                                                             |
-| [caching](#service-cache-options)                                                               | Cache configuration                                                                                                                 |
-| [service-defaults](#default-service-options)                                                    | Everything that is defined here will be copied over all services (unless some service override that value)                          |
-| [services](#)                                                                                   | Service list (`array`)                                                                                                              |
+| Option                                                         | Description                                                                                                                         |
+|----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| enabled                                                        | Should online authentication be enabled                                                                                             |
+| use-service                                                    | Which service to use                                                                                                                |
+| fallback-services                                              | Which services to use next (in order) if above one fails (`array`)                                                                  |
+| fallback-service-remember-time                                 | For how much time should last used successful service be remembered                                                                 |
+| max-timeout                                                    | Max timeout for all requests summed up (-1 to disable)                                                                              |
+| min-timeout                                                    | Min timeout for a single request (0 to disable)                                                                                     |
+| check-for-online-unique-id                                     | Check if player connects with online UUID (skips service requests). This works by comparing generated offline UUID to player's UUID |
+| send-messages-to-console                                       | Send plugin messages to console (e.g., when successfully fetched)                                                                   |
+| send-error-messages-to-console                                 | Send plugin error messages                                                                                                          |
+| service-connection-throttle                                    | How much time to wait before requesting already used service                                                                        |
+| service-connection-throttled-message                           | Connection throttled disconnect message                                                                                             |
+| caching                                                        | Cache configuration                                                                                                                 |
+| service-defaults                                               | Everything that is defined here will be copied over all services (unless some service override that value)                          |
+| [services](#service-configuration)                             | Service list (`array`)                                                                                                              |
 
 # Service Cache Options
 Fetched player data caching
@@ -71,7 +106,7 @@ Whatever is defined in this section is also going to be available in [service's 
 | headers                                | Headers `(key -> value)` for service's request to the endpoint                           |
 
 # Service Configuration
-Service is used for fetching player's data.
+A service is used for fetching player's data.
 
 | Option                                               | Description                                                                                                           |
 |------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
