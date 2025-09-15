@@ -208,6 +208,8 @@
 ```
 </details>
 
+### !!! Options with a star at the start (\*) are required !!!
+
 # Paper Configuration
 This only works on paper and velocity!
 
@@ -218,12 +220,12 @@ This only works on paper and velocity!
 # Database Configuration
 Database is used for caching fetched player data.
 
-| Option  | Description                                                                                                                                                                                                                                                                                    | If undefined |
-|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| enabled | Should database be enabled                                                                                                                                                                                                                                                                     | false        |
-| driver  | Which driver to use from `drivers` array                                                                                                                                                                                                                                                       | SQLite       |
-| debug   | Should debug message to console be enabled (shows when connection was open/close etc.)                                                                                                                                                                                                         | false        |
-| drivers | Defined drivers implementations ([SQLiteImplementation](#database-driver-sqlite-implementation), [JsonImplementation](#database-driver-json-implementation), [MemoryCacheImplementation](#database-driver-memory-cache-implementation))                                                        |              |
+| Option    | Description                                                                                                                                                                                                                                                                                    | If undefined |
+|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
+| \*enabled | Should database be enabled                                                                                                                                                                                                                                                                     | false        |
+| \*driver  | Which driver to use from `drivers` array                                                                                                                                                                                                                                                       | SQLite       |
+| debug     | Should debug message to console be enabled (shows when connection was open/close etc.)                                                                                                                                                                                                         | false        |
+| drivers   | Defined drivers implementations ([SQLiteImplementation](#database-driver-sqlite-implementation), [JsonImplementation](#database-driver-json-implementation), [MemoryCacheImplementation](#database-driver-memory-cache-implementation))                                                        |              |
 
 # (Database Driver) SQLite Implementation
 SQLite (JDBC) file-based driver to use for caching player data. The driver is not bundled with the plugin but you have the ability to automatically download it and load it.
@@ -231,7 +233,7 @@ SQLite (JDBC) file-based driver to use for caching player data. The driver is no
 | Option          | Description                                                                                                                                                                            |
 |-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | name            | Name of the driver                                                                                                                                                                     |
-| \* class        | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
+| \*class         | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
 | save-interval   | Interval in minutes between automatic saves to file or database                                                                                                                        |
 | max-batch-size  | The maximum number of data saved to the database in one go before moving on to the next batch/group                                                                                    |
 | download-driver | Should SQLite driver be downloaded                                                                                                                                                     |
@@ -244,18 +246,18 @@ SQLite (JDBC) file-based driver to use for caching player data. The driver is no
 JSON file-based driver to use for caching player data. JSON example:
 ```json
 {
-    "d7371f08-88c6-3e6c-b1f5-dff0d1b46f01": {
+    "d6b51765-33e8-34b2-8de4-9320b50bd505": {
         "random": {
             "username": "pFOdjSDK",
-            "unique-id": "5a196da4-e96e-3170-8aad-2091193944dd",
-            "created-at": 1757967388430
+            "unique-id": "46031b15-4c2e-3506-853a-988400d890e9",
+            "created-at": 1757969912943
         },
         "online": {
-            "unique-id": "5a196da4-e96e-3170-8aad-2091193944dd",
+            "unique-id": "46031b15-4c2e-3506-853a-988400d890e9",
             "properties": [
                 // Properties here
             ],
-            "created-at": 1757967388430
+            "created-at": 1757969912943
         }
     }
 }
@@ -264,43 +266,43 @@ Sections `random` and `online` are dependant on randomizer/online authentication
 If JSON driver is set to split to separate files, then UUID won't be specified in the JSON itself but rather the file name.
 
 
-| Option        | Description                                                                                                                                                                            |
-|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| name          | Name of the driver                                                                                                                                                                     |
-| \* class      | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
-| keep-loaded   | Should JSON be **always** loaded                                                                                                                                                       |
-| compact       | Should JSON be compacted or pretty                                                                                                                                                     |
-| file          | File to store JSON (directories supported)                                                                                                                                             |
-| split.enabled | Should player data be saved separately for each player                                                                                                                                 |
-| split.file    | File with sub-folder to store separate player data (if no folder is specified, `player-data/` will be prefixed)                                                                        |
+| Option          | Description                                                                                                                                                                            |
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name            | Name of the driver                                                                                                                                                                     |
+| \*class         | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
+| \*keep-loaded   | Should JSON be **always** loaded                                                                                                                                                       |
+| \*compact       | Should JSON be compacted or pretty                                                                                                                                                     |
+| \*file          | File to store JSON (directories supported)                                                                                                                                             |
+| \*split.enabled | Should player data be saved separately for each player                                                                                                                                 |
+| \*split.file    | File with sub-folder to store separate player data (if no folder is specified, `player-data/` will be prefixed)                                                                        |
 
 # (Database Driver) Memory Cache Implementation
 Memory-based driver to use for caching player data, **be aware that data does not persist between restarts!**
 
-| Option   | Description                                                                                                                                                                            |
-|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| name     | Name of the driver                                                                                                                                                                     |
-| \* class | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
+| Option  | Description                                                                                                                                                                            |
+|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name    | Name of the driver                                                                                                                                                                     |
+| \*class | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
 
 # Online Authentication Configuration
 Request services to get player's UUID (unique id) or online properties, player can get disconnected if something fails, unless response handlers are specified in the service's configuration.
 
-| Option                                                         | Description                                                                                                                         | If undefined |
-|----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| enabled                                                        | Should online authentication be enabled                                                                                             |              |
-| allow-offline-players                                          | Should offline players be allowed on online/secure server (Velocity/BungeeCord only)                                                | false        |
-| use-service                                                    | Which service to use                                                                                                                |              |
-| fallback-services                                              | Which services to use next (in order) if above one fails (`array`)                                                                  |              |
-| fallback-service-remember-time                                 | For how much time should last used successful service be remembered                                                                 | 21600        |
-| max-timeout                                                    | Max timeout for all requests summed up (-1 to disable)                                                                              | 6000         |
-| min-timeout                                                    | Min timeout for a single request (0 to disable)                                                                                     | 1000         |
-| check-for-online-unique-id                                     | Check if player connects with online UUID (skips service requests). This works by comparing generated offline UUID to player's UUID | true         |
-| send-messages-to-console                                       | Send plugin messages to console (e.g., when successfully fetched)                                                                   | true         |
-| send-error-messages-to-console                                 | Send plugin error messages                                                                                                          | true         |
-| service-connection-throttle                                    | How much time to wait (milliseconds) before requesting already used service                                                         | 5000         |
-| service-connection-throttled-message                           | Connection throttled disconnect message                                                                                             | null         |
-| service-defaults                                               | Everything that is defined here will be copied over all services (unless some service override that value)                          |              |
-| [services](#service-configuration)                             | Service list (`array`)                                                                                                              |              |
+| Option                                                           | Description                                                                                                                         | If undefined |
+|------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------|
+| \*enabled                                                        | Should online authentication be enabled                                                                                             |              |
+| allow-offline-players                                            | Should offline players be allowed on online/secure server (Velocity/BungeeCord only)                                                | false        |
+| \*use-service                                                    | Which service to use                                                                                                                |              |
+| \*fallback-services                                              | Which services to use next (in order) if above one fails (`array`)                                                                  |              |
+| fallback-service-remember-time                                   | For how much time should last used successful service be remembered                                                                 | 21600        |
+| max-timeout                                                      | Max timeout for all requests summed up (-1 to disable)                                                                              | 6000         |
+| min-timeout                                                      | Min timeout for a single request (0 to disable)                                                                                     | 1000         |
+| check-for-online-unique-id                                       | Check if player connects with online UUID (skips service requests). This works by comparing generated offline UUID to player's UUID | true         |
+| send-messages-to-console                                         | Send plugin messages to console (e.g., when successfully fetched)                                                                   | true         |
+| send-error-messages-to-console                                   | Send plugin error messages                                                                                                          | true         |
+| service-connection-throttle                                      | How much time to wait (milliseconds) before requesting already used service                                                         | 5000         |
+| \*service-connection-throttled-message                           | Connection throttled disconnect message                                                                                             | null         |
+| \*service-defaults                                               | Everything that is defined here will be copied over all services (unless some service override that value)                          |              |
+| [\*services](#service-configuration)                             | Service list (`array`)                                                                                                              |              |
 
 # Default Service Options
 Whatever is defined in this section is also going to be available in [service's configuration](#service-configuration).
@@ -335,8 +337,8 @@ A service is used for fetching player's data.
 | Option                                               | Description                                                                                                           | If undefined |
 |------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|--------------|
 | enabled                                              | Should this service be enabled                                                                                        | true         |
-| name                                                 | Name for the service that can be used in `use-service` or `fallback-services`                                         |              |
-| endpoint                                             | Endpoint to where request should be sent                                                                              |              |
+| \*name                                               | Name for the service that can be used in `use-service` or `fallback-services`                                         |              |
+| \*endpoint                                           | Endpoint to where request should be sent                                                                              |              |
 | json-path-to-uuid                                    | JSON path to player's unique ID (support dashless UUIDs too), leave empty if response is suppose to be text only      | null         |
 | json-path-to-properties                              | JSON path to player's properties                                                                                      | null         |
 | request-services-for-properties                      | Which services should be used for fetching player's properties, `json-path-to-properties` is also included if defined | Empty        |
@@ -347,8 +349,8 @@ Handle request's response - allow player to join/disconnect them, set properties
 
 | Option                     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | If undefined |
 |----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| order                      | In which order should this response handler be executed (ascending)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 9999         |
-| event                      | At what event should this response handler be executed. Available events:<br/>    `PRE_REQUEST` - action before request<br/>    `POST_REQUEST` - action after request<br/>    `FETCHED_UUID` - action when UUID was fetched<br/>    `PRE_PROPERTIES_FETCH` - action when properties are about to be fetched (and checked if they should be fetched)<br/>    `FETCHED_PROPERTIES` - action when properties were fetched<br/>    `PRE_FALLBACK_USE` - action on before any fallback use<br/>    `PLAYER_DATA_FETCHED` - last action when player's UUID and/or properties were fetched |              |
+| \*order                    | In which order should this response handler be executed (ascending)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 9999         |
+| \*event                    | At what event should this response handler be executed. Available events:<br/>    `PRE_REQUEST` - action before request<br/>    `POST_REQUEST` - action after request<br/>    `FETCHED_UUID` - action when UUID was fetched<br/>    `PRE_PROPERTIES_FETCH` - action when properties are about to be fetched (and checked if they should be fetched)<br/>    `FETCHED_PROPERTIES` - action when properties were fetched<br/>    `PRE_FALLBACK_USE` - action on before any fallback use<br/>    `PLAYER_DATA_FETCHED` - last action when player's UUID and/or properties were fetched |              |
 | allow-player-to-join       | Should the player be allowed to join (this is forceful option, meaning if it's true, no matter what, the player will be able to join, if false - instant disconnect, null - allow plugin to decide internally)                                                                                                                                                                                                                                                                                                                                                                      | null         |
 | apply-properties           | Should properties be applied for the player                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | true         |
 | require-properties         | Should properties be required to be requested and applied (disconnect if no properties or fallback could be used)                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | null         |
@@ -363,50 +365,50 @@ Handle request's response - allow player to join/disconnect them, set properties
 # Randomizer Configuration
 Randomize player's username and UUID. This will be prioritized if online authentication is enabled (it also depends if `fetch-properties-from-services` is enabled)!
 
-| Option                         | Description                                                                                           |
-|--------------------------------|-------------------------------------------------------------------------------------------------------|
-| enabled                        | Should randomizer be enabled                                                                          |
-| use-properties                 | Should properties be applied (skin textures)                                                          |
-| fetch-properties-from-services | Should properties first be fetched from services (doesn't matter if online authentication is disabled |
-| username.randomize             | Should plugin randomize player's username                                                             |
-| username.save                  | Should player's random username be remembered.                                                        |
-| username.expire                | When should saved username expire (seconds)                                                           |
-| username.characters            | Random characters to pick from                                                                        |
-| username.from-length           | Minimum length of randomized username                                                                 |
-| username.to-length             | Maximum length of randomized username                                                                 |
-| unique-id.randomize            | Should plugin randomize player's unique ID (UUID)                                                     |
-| unique-id.save                 | Should player's random unique ID be remembered                                                        |
-| unique-id.expire               | When should saved unique ID expire (seconds)                                                          |
+| Option                           | Description                                                                                           |
+|----------------------------------|-------------------------------------------------------------------------------------------------------|
+| \*enabled                        | Should randomizer be enabled                                                                          |
+| \*use-properties                 | Should properties be applied (skin textures)                                                          |
+| \*fetch-properties-from-services | Should properties first be fetched from services (doesn't matter if online authentication is disabled |
+| \*username.randomize             | Should plugin randomize player's username                                                             |
+| \*username.save                  | Should player's random username be remembered.                                                        |
+| \*username.expire                | When should saved username expire (seconds)                                                           |
+| \*username.characters            | Random characters to pick from                                                                        |
+| \*username.from-length           | Minimum length of randomized username                                                                 |
+| \*username.to-length             | Maximum length of randomized username                                                                 |
+| \*unique-id.randomize            | Should plugin randomize player's unique ID (UUID)                                                     |
+| \*unique-id.save                 | Should player's random unique ID be remembered                                                        |
+| \*unique-id.expire               | When should saved unique ID expire (seconds)                                                          |
 
 # Swapped Unique IDs Configuration
 Swap player's unique id/username to another unique id.
 
-| Option  | Description                                            |
-|---------|--------------------------------------------------------|
-| enabled | Should player unique id swapping be enabled            |
-| swap    | A map `(uuid/username -> uuid)` for swapped unique ids |
+| Option    | Description                                            |
+|-----------|--------------------------------------------------------|
+| \*enabled | Should player unique id swapping be enabled            |
+| \*swap    | A map `(uuid/username -> uuid)` for swapped unique ids |
 
 # Swapped Player Names Configuration
 Swap player's UUID/username to a new username.
 
-| Option  | Description                                                |
-|---------|------------------------------------------------------------|
-| enabled | Should player username swapping be enabled                 |
-| swap    | A map `(uuid/username -> username)` for swapped unique ids |
+| Option    | Description                                                |
+|-----------|------------------------------------------------------------|
+| \*enabled | Should player username swapping be enabled                 |
+| \*swap    | A map `(uuid/username -> username)` for swapped unique ids |
 
 # Command Messages Configuration
 Messages for command outputs. Placeholders available in all messages:
 `{command}` - command name
 `{prefix}` - prefix defined in `prefix`
 
-| Option                        | Description                                                                                                                                                                                                             |
-|-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| prefix                        | Command's prefix                                                                                                                                                                                                        |
-| no-arguments                  | Message when no arguments                                                                                                                                                                                               |
-| reload-success                | Message when reload was successful. Available placeholders:<br/>`{took}` - how many milliseconds took to                                                                                                                |
-| reload-database-driver-failed | Message when database driver failed to load. Available placeholders:<br/>`{driver}` - driver's name that failed to load                                                                                                 |
-| reload-failed                 | Message when plugin failed to reload. Available placeholders:<br/>`{error.class}` - exception's full (with package) class<br/>`{error.class-name}` - exception's class name<br/>`{error.message}` - exception's message |
-| player-pretend-success        | Message when player successfully pretends to be another player on next server join. Available placeholders:<br/>`{new_username}` - player's new username<br/>`{new_uuid}` - player's new unique ID                      |
-| player-pretend-failed         | Message when plugin wasn't able to fake another player                                                                                                                                                                  |
+| Option                          | Description                                                                                                                                                                                                             |
+|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| \*prefix                        | Command's prefix                                                                                                                                                                                                        |
+| \*no-arguments                  | Message when no arguments                                                                                                                                                                                               |
+| \*reload-success                | Message when reload was successful. Available placeholders:<br/>`{took}` - how many milliseconds took to                                                                                                                |
+| \*reload-database-driver-failed | Message when database driver failed to load. Available placeholders:<br/>`{driver}` - driver's name that failed to load                                                                                                 |
+| \*reload-failed                 | Message when plugin failed to reload. Available placeholders:<br/>`{error.class}` - exception's full (with package) class<br/>`{error.class-name}` - exception's class name<br/>`{error.message}` - exception's message |
+| \*player-pretend-success        | Message when player successfully pretends to be another player on next server join. Available placeholders:<br/>`{new_username}` - player's new username<br/>`{new_uuid}` - player's new unique ID                      |
+| \*player-pretend-failed         | Message when plugin wasn't able to fake another player                                                                                                                                                                  |
 
 **This file was auto-generated by an annotation processor.**
