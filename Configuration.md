@@ -208,7 +208,7 @@
 ```
 </details>
 
-### !!! Options with a star at the start (\*) are required !!!
+**! Options with prefixed star (\*) are required !**
 
 # Paper Configuration
 This only works on paper and velocity!
@@ -232,7 +232,7 @@ SQLite (JDBC) file-based driver to use for caching player data. The driver is no
 
 | Option          | Description                                                                                                                                                                            |
 |-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| name            | Name of the driver                                                                                                                                                                     |
+| \*name          | Name of the driver                                                                                                                                                                     |
 | \*class         | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
 | save-interval   | Interval in minutes between automatic saves to file or database                                                                                                                        |
 | max-batch-size  | The maximum number of data saved to the database in one go before moving on to the next batch/group                                                                                    |
@@ -246,18 +246,18 @@ SQLite (JDBC) file-based driver to use for caching player data. The driver is no
 JSON file-based driver to use for caching player data. JSON example:
 ```json
 {
-    "d6b51765-33e8-34b2-8de4-9320b50bd505": {
+    "e9326bfd-6ab0-3668-a177-3b0101e07348": {
         "random": {
             "username": "pFOdjSDK",
-            "unique-id": "46031b15-4c2e-3506-853a-988400d890e9",
-            "created-at": 1757969912943
+            "unique-id": "d59bba3b-6b42-3f47-86a4-75c807c96db0",
+            "created-at": 1757971750468
         },
         "online": {
-            "unique-id": "46031b15-4c2e-3506-853a-988400d890e9",
+            "unique-id": "d59bba3b-6b42-3f47-86a4-75c807c96db0",
             "properties": [
                 // Properties here
             ],
-            "created-at": 1757969912943
+            "created-at": 1757971750468
         }
     }
 }
@@ -268,7 +268,7 @@ If JSON driver is set to split to separate files, then UUID won't be specified i
 
 | Option          | Description                                                                                                                                                                            |
 |-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| name            | Name of the driver                                                                                                                                                                     |
+| \*name          | Name of the driver          ```json<br/><br/>//g//\\jtest```                                                                                                                           |
 | \*class         | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
 | \*keep-loaded   | Should JSON be **always** loaded                                                                                                                                                       |
 | \*compact       | Should JSON be compacted or pretty                                                                                                                                                     |
@@ -281,7 +281,7 @@ Memory-based driver to use for caching player data, **be aware that data does no
 
 | Option  | Description                                                                                                                                                                            |
 |---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| name    | Name of the driver                                                                                                                                                                     |
+| \*name  | Name of the driver                                                                                                                                                                     |
 | \*class | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
 
 # Online Authentication Configuration
@@ -307,29 +307,34 @@ Request services to get player's UUID (unique id) or online properties, player c
 # Default Service Options
 Whatever is defined in this section is also going to be available in [service's configuration](#service-configuration).
 
-| Option                                 | Description                                                                              | If undefined |
-|----------------------------------------|------------------------------------------------------------------------------------------|--------------|
-| request-method                         | Request method to use (GET or POST)                                                      | GET          |
-| expect-status-code                     | Expected status code from service's endpoint                                             | 200          |
-| default-disconnect-message             | Default disconnect message                                                               | null         |
-| bad-unique-id-disconnect-message       | Disconnect message when service failed to get UUID from specified JSON path              | null         |
-| connection-error-disconnect-message    | Unknown connection error disconnect message                                              | null         |
-| bad-status-disconnect-message          | Unexpected request's returned status code disconnect message                             | null         |
-| unknown-error-disconnect-message       | Internal unknown/overlooked error disconnect message                                     | null         |
-| timeout-disconnect-message             | Service timed-out disconnect message                                                     | null         |
-| rate-limited-disconnect-message        | Service rate limited disconnect message                                                  | null         |
-| properties-failed-disconnect-message   | Failed to get properties disconnect message                                              | null         |
-| custom-status-code-disconnect-messages | Custom disconnect messages `(key -> value)` based on returned service's status code      | Empty        |
-| max-requests-per-minute                | Max request per minute for the service                                                   |              |
-| timeout                                | Service's time-out time in milliseconds                                                  |              |
-| allow-database-caching                 | Should service's fetched player data be cached in database (if enabled)                  | true         |
-| require-properties                     | Should properties be required (disconnect otherwise)                                     | false        |
-| custom-placeholders                    | Custom placeholders `(key -> value)` to use in disconnect messages and response handlers |              |
-| debug                                  | Should debug messages to console be enabled                                              | false        |
-| use-fallbacks                          | On which circumstances should next (fallback) service be used                            | Empty        |
-| post-data                              | Post `(key -> value)` data for service's request to the endpoint                         | Empty        |
-| query-data                             | Query `(key -> value)` data for service's request to the endpoint                        | Empty        |
-| headers                                | Headers `(key -> value)` for service's request to the endpoint                           | Empty        |
+| Option                                 | Description                                                                                                                                                                                                                                                                   | If undefined |
+|----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
+| request-method                         | Request method to use (GET or POST)                                                                                                                                                                                                                                           | GET          |
+| expect-status-code                     | Expected status code from service's endpoint                                                                                                                                                                                                                                  | 200          |
+| default-disconnect-message             | Default disconnect message                                                                                                                                                                                                                                                    | null         |
+| bad-unique-id-disconnect-message       | Disconnect message when service failed to get UUID from specified JSON path                                                                                                                                                                                                   | null         |
+| connection-error-disconnect-message    | Unknown connection error disconnect message                                                                                                                                                                                                                                   | null         |
+| bad-status-disconnect-message          | Unexpected request's returned status code disconnect message                                                                                                                                                                                                                  | null         |
+| unknown-error-disconnect-message       | Internal unknown/overlooked error disconnect message                                                                                                                                                                                                                          | null         |
+| timeout-disconnect-message             | Service timed-out disconnect message                                                                                                                                                                                                                                          | null         |
+| rate-limited-disconnect-message        | Service rate limited disconnect message                                                                                                                                                                                                                                       | null         |
+| properties-failed-disconnect-message   | Failed to get properties disconnect message                                                                                                                                                                                                                                   | null         |
+| custom-status-code-disconnect-messages | Custom disconnect messages `(key -> value)` based on returned service's status code.<br/>For example:<br/>```json
+"custom-status-code-disconnect-messages": {
+    "500": "Failed to get your online UUID because service returned internal error!",
+    "404": "...etc"
+}
+``` | Empty        |
+| max-requests-per-minute                | Max request per minute for the service                                                                                                                                                                                                                                        |              |
+| timeout                                | Service's time-out time in milliseconds                                                                                                                                                                                                                                       |              |
+| allow-database-caching                 | Should service's fetched player data be cached in database (if enabled)                                                                                                                                                                                                       | true         |
+| require-properties                     | Should properties be required (disconnect otherwise)                                                                                                                                                                                                                          | false        |
+| custom-placeholders                    | Custom placeholders `(key -> value)` to use in disconnect messages and response handlers                                                                                                                                                                                      |              |
+| debug                                  | Should debug messages to console be enabled                                                                                                                                                                                                                                   | false        |
+| use-fallbacks                          | On which circumstances should next (fallback) service be used                                                                                                                                                                                                                 | Empty        |
+| post-data                              | Post `(key -> value)` data for service's request to the endpoint                                                                                                                                                                                                              | Empty        |
+| query-data                             | Query `(key -> value)` data for service's request to the endpoint                                                                                                                                                                                                             | Empty        |
+| headers                                | Headers `(key -> value)` for service's request to the endpoint                                                                                                                                                                                                                | Empty        |
 
 # Service Configuration
 A service is used for fetching player's data.
