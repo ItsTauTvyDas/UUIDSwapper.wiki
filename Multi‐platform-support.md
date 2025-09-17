@@ -21,5 +21,4 @@ For properties (textures) to work, you need to enable the proxy in backend's con
 For velocity set `proxies.velocity.enabled` (in *paper-global.yml*) to **true** and add proxy's secret,
 as for BungeeCord the setting is called `settings.bungeecord` (in *spigot.yml*)
 
-**Forced offline mode** — if the server is unsecure/online mode, proxies can still allow offline players to join.
-**Paper does not support that!**
+**Forced offline mode** — if the server is in secure/online mode, proxies can still allow offline players to join. *Paper has a downside of not supporting this :(*
