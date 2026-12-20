@@ -27,6 +27,39 @@
         "max-batch-size": 25
       },
       {
+        "name": "MySQL",
+        "class": "MySQLImplementation",
+        "download-driver": true,
+        "download-url": "https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/9.1.0/mysql-connector-j-9.1.0.jar",
+        "host": "localhost",
+        "port": 3306,
+        "database": "uuidswapper",
+        "username": "root",
+        "password": "",
+        "args": {
+          "useSSL": "false",
+          "allowPublicKeyRetrieval": "true"
+        },
+        "timeout": 5000,
+        "save-interval": 10,
+        "max-batch-size": 25
+      },
+      {
+        "name": "PostgreSQL",
+        "class": "PostgreSQLImplementation",
+        "download-driver": true,
+        "download-url": "https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar",
+        "host": "localhost",
+        "port": 5432,
+        "database": "uuidswapper",
+        "username": "postgres",
+        "password": "",
+        "args": {},
+        "timeout": 5000,
+        "save-interval": 10,
+        "max-batch-size": 25
+      },
+      {
         "name": "JSON",
         "class": "JsonImplementation",
         "compact": false,
@@ -236,30 +269,30 @@ SQLite (JDBC) file-based driver to use for caching player data. The driver is no
 | \*class         | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
 | save-interval   | Interval in minutes between automatic saves to file or database                                                                                                                        |
 | max-batch-size  | The maximum number of data saved to the database in one go before moving on to the next batch/group                                                                                    |
-| download-driver | Should SQLite driver be downloaded                                                                                                                                                     |
+| download-driver | Should JDBC driver be downloaded                                                                                                                                                       |
 | download-url    | Download URL to download driver from                                                                                                                                                   |
-| file            | File to store SQLite database                                                                                                                                                          |
 | timeout         | Database timeout in milliseconds                                                                                                                                                       |
-| args            | SQLite arguments                                                                                                                                                                       |
+| args            | Extra JDBC connection arguments                                                                                                                                                        |
+| file            | File to store SQLite database                                                                                                                                                          |
 
 # (Database Driver) JSON Implementation
 JSON file-based driver to use for caching player data. JSON example:
 ```json
 {
-    "cf2120f8-4ab5-3def-9922-210ec0f61ea9": {
+    "a7a8540a-b4a4-3a1c-bd5c-cc8646ff75a0": {
         "random": {
             "username": "pFOdjSDK",
-            "unique-id": "821f1969-d833-3831-836b-41df9aecf105",
-            "created-at": 1797738886386,
-            "updated-at": 1797738886386
+            "unique-id": "48a62a2b-9bc6-39af-84f5-56cc322ece03",
+            "created-at": 1797739529348,
+            "updated-at": 1797739529348
         },
         "online": {
-            "unique-id": "821f1969-d833-3831-836b-41df9aecf105",
+            "unique-id": "48a62a2b-9bc6-39af-84f5-56cc322ece03",
             "properties": [
                 // Properties here
             ],
-            "created-at": 1797738886386,
-            "updated-at": 1797738886386
+            "created-at": 1797739529348,
+            "updated-at": 1797739529348
         }
     }
 }
@@ -285,6 +318,44 @@ Memory-based driver to use for caching player data, **be aware that data does no
 |---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | \*name  | Name of the driver                                                                                                                                                                     |
 | \*class | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
+
+# (Database Driver) MySQL Implementation
+MySQL/MariaDB (JDBC) server driver to use for caching player data. The driver is not bundled with the plugin but you have the ability to automatically download it and load it.
+
+| Option          | Description                                                                                                                                                                            |
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| \*name          | Name of the driver                                                                                                                                                                     |
+| \*class         | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
+| save-interval   | Interval in minutes between automatic saves to file or database                                                                                                                        |
+| max-batch-size  | The maximum number of data saved to the database in one go before moving on to the next batch/group                                                                                    |
+| download-driver | Should JDBC driver be downloaded                                                                                                                                                       |
+| download-url    | Download URL to download driver from                                                                                                                                                   |
+| timeout         | Database timeout in milliseconds                                                                                                                                                       |
+| args            | Extra JDBC connection arguments                                                                                                                                                        |
+| host            | Database server host                                                                                                                                                                   |
+| port            | Database server port                                                                                                                                                                   |
+| database        | Database name                                                                                                                                                                          |
+| username        | Database user                                                                                                                                                                          |
+| password        | Database user's password                                                                                                                                                               |
+
+# (Database Driver) PostgreSQL Implementation
+PostgreSQL (JDBC) server driver to use for caching player data. The driver is not bundled with the plugin but you have the ability to automatically download it and load it.
+
+| Option          | Description                                                                                                                                                                            |
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| \*name          | Name of the driver                                                                                                                                                                     |
+| \*class         | (Do not edit unless you are implementing your own driver!!!) Driver class path to load and initiate for later use, if class is defined without a package, it's treated as built-in one |
+| save-interval   | Interval in minutes between automatic saves to file or database                                                                                                                        |
+| max-batch-size  | The maximum number of data saved to the database in one go before moving on to the next batch/group                                                                                    |
+| download-driver | Should JDBC driver be downloaded                                                                                                                                                       |
+| download-url    | Download URL to download driver from                                                                                                                                                   |
+| timeout         | Database timeout in milliseconds                                                                                                                                                       |
+| args            | Extra JDBC connection arguments                                                                                                                                                        |
+| host            | Database server host                                                                                                                                                                   |
+| port            | Database server port                                                                                                                                                                   |
+| database        | Database name                                                                                                                                                                          |
+| username        | Database user                                                                                                                                                                          |
+| password        | Database user's password                                                                                                                                                               |
 
 # Online Authentication Configuration
 Request services to get player's UUID (unique id) or online properties, player can get disconnected if something fails, unless response handlers are specified in the service's configuration.
