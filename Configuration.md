@@ -3,7 +3,7 @@
 <details>
 <summary>Click to reveal</summary>
 
-```json
+```jsonc
 {
   "paper": {
     "use-mini-messages": false
@@ -189,7 +189,7 @@
       "&eTest service. UUID is optional, if empty - offline UUID will be made based on the username.&r",
       "  /{command} test <service> <username> [UUID]"
     ],
-    "reload-success": "{prefix}&aPlugin successfully reloaded! (took {took}ms",
+    "reload-success": "{prefix}&aPlugin successfully reloaded! (took {took}ms)",
     "reload-database-driver-failed": "{prefix}&rFailed to load {driver} driver from configuration! Database will be disabled.",
     "reload-failed": [
       "{prefix}&cFailed to reload configuration, check console for full error!",
@@ -222,10 +222,10 @@ Database is used for caching fetched player data.
 
 | Option    | Description                                                                                                                                                                                                                                                                                    | If undefined |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| \*enabled | Should database be enabled                                                                                                                                                                                                                                                                     | false        |
-| \*driver  | Which driver to use from `drivers` array                                                                                                                                                                                                                                                       | SQLite       |
+| \*enabled | Should database be enabled                                                                                                                                                                                                                                                                     | *required*   |
+| \*driver  | Which driver to use from `drivers` array                                                                                                                                                                                                                                                       | *required*   |
 | debug     | Should debug message to console be enabled (shows when connection was open/close etc.)                                                                                                                                                                                                         | false        |
-| drivers   | Defined drivers implementations ([SQLiteImplementation](#database-driver-sqlite-implementation), [JsonImplementation](#database-driver-json-implementation), [MemoryCacheImplementation](#database-driver-memory-cache-implementation))                                                        |              |
+| \*drivers | Defined drivers implementations ([SQLiteImplementation](#database-driver-sqlite-implementation), [JsonImplementation](#database-driver-json-implementation), [MemoryCacheImplementation](#database-driver-memory-cache-implementation))                                                        | *required*   |
 
 # (Database Driver) SQLite Implementation
 SQLite (JDBC) file-based driver to use for caching player data. The driver is not bundled with the plugin but you have the ability to automatically download it and load it.
@@ -246,20 +246,22 @@ SQLite (JDBC) file-based driver to use for caching player data. The driver is no
 JSON file-based driver to use for caching player data. JSON example:
 ```json
 {
-  "7d65089d-61cc-3566-8b18-be38e4cb73f1": {
-    "random": {
-      "username": "pFOdjSDK",
-      "unique-id": "0946c8b4-79cd-3039-86c3-5a704381cd23",
-      "created-at": 1757972403939
-    },
-    "online": {
-      "unique-id": "0946c8b4-79cd-3039-86c3-5a704381cd23",
-      "properties": [
-        // Properties here
-      ],
-      "created-at": 1757972403939
+    "cf2120f8-4ab5-3def-9922-210ec0f61ea9": {
+        "random": {
+            "username": "pFOdjSDK",
+            "unique-id": "821f1969-d833-3831-836b-41df9aecf105",
+            "created-at": 1797738886386,
+            "updated-at": 1797738886386
+        },
+        "online": {
+            "unique-id": "821f1969-d833-3831-836b-41df9aecf105",
+            "properties": [
+                // Properties here
+            ],
+            "created-at": 1797738886386,
+            "updated-at": 1797738886386
+        }
     }
-  }
 }
 ```
 Sections `random` and `online` are dependant on randomizer/online authentication settings. To clear those sections up, execute the main command with `modify-data del-section all online` (or `random`).
@@ -289,10 +291,10 @@ Request services to get player's UUID (unique id) or online properties, player c
 
 | Option                                                           | Description                                                                                                                         | If undefined |
 |------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| \*enabled                                                        | Should online authentication be enabled                                                                                             |              |
+| \*enabled                                                        | Should online authentication be enabled                                                                                             | *required*   |
 | allow-offline-players                                            | Should offline players be allowed on online/secure server (Velocity/BungeeCord only)                                                | false        |
-| \*use-service                                                    | Which service to use                                                                                                                |              |
-| \*fallback-services                                              | Which services to use next (in order) if above one fails (`array`)                                                                  |              |
+| \*use-service                                                    | Which service to use                                                                                                                | *required*   |
+| \*fallback-services                                              | Which services to use next (in order) if above one fails (`array`)                                                                  | *required*   |
 | fallback-service-remember-time                                   | For how much time should last used successful service be remembered                                                                 | 21600        |
 | max-timeout                                                      | Max timeout for all requests summed up (-1 to disable)                                                                              | 6000         |
 | min-timeout                                                      | Min timeout for a single request (0 to disable)                                                                                     | 1000         |
@@ -300,9 +302,9 @@ Request services to get player's UUID (unique id) or online properties, player c
 | send-messages-to-console                                         | Send plugin messages to console (e.g., when successfully fetched)                                                                   | true         |
 | send-error-messages-to-console                                   | Send plugin error messages                                                                                                          | true         |
 | service-connection-throttle                                      | How much time to wait (milliseconds) before requesting already used service                                                         | 5000         |
-| \*service-connection-throttled-message                           | Connection throttled disconnect message                                                                                             | null         |
-| \*service-defaults                                               | Everything that is defined here will be copied over all services (unless some service override that value)                          |              |
-| [\*services](#service-configuration)                             | Service list (`array`)                                                                                                              |              |
+| \*service-connection-throttled-message                           | Connection throttled disconnect message                                                                                             | *required*   |
+| \*service-defaults                                               | Everything that is defined here will be copied over all services (unless some service override that value)                          | *required*   |
+| [\*services](#service-configuration)                             | Service list (`array`)                                                                                                              | *required*   |
 
 # Default Service Options
 Whatever is defined in this section is also going to be available in [service's configuration](#service-configuration).
@@ -337,8 +339,8 @@ A service is used for fetching player's data.
 | Option                                               | Description                                                                                                           | If undefined |
 |------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|--------------|
 | enabled                                              | Should this service be enabled                                                                                        | true         |
-| \*name                                               | Name for the service that can be used in `use-service` or `fallback-services`                                         |              |
-| \*endpoint                                           | Endpoint to where request should be sent                                                                              |              |
+| \*name                                               | Name for the service that can be used in `use-service` or `fallback-services`                                         | *required*   |
+| \*endpoint                                           | Endpoint to where request should be sent                                                                              | *required*   |
 | json-path-to-uuid                                    | JSON path to player's unique ID (support dashless UUIDs too), leave empty if response is suppose to be text only      | null         |
 | json-path-to-properties                              | JSON path to player's properties                                                                                      | null         |
 | request-services-for-properties                      | Which services should be used for fetching player's properties, `json-path-to-properties` is also included if defined | Empty        |
@@ -349,13 +351,13 @@ Handle request's response - allow player to join/disconnect them, set properties
 
 | Option                     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | If undefined |
 |----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| \*order                    | In which order should this response handler be executed (ascending)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 9999         |
-| \*event                    | At what event should this response handler be executed. Available events:<br/>    `PRE_REQUEST` - action before request<br/>    `POST_REQUEST` - action after request<br/>    `FETCHED_UUID` - action when UUID was fetched<br/>    `PRE_PROPERTIES_FETCH` - action when properties are about to be fetched (and checked if they should be fetched)<br/>    `FETCHED_PROPERTIES` - action when properties were fetched<br/>    `PRE_FALLBACK_USE` - action on before any fallback use<br/>    `PLAYER_DATA_FETCHED` - last action when player's UUID and/or properties were fetched |              |
+| \*order                    | In which order should this response handler be executed (ascending)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | *required*   |
+| \*event                    | At what event should this response handler be executed. Available events:<br/>    `PRE_REQUEST` - action before request<br/>    `POST_REQUEST` - action after request<br/>    `FETCHED_UUID` - action when UUID was fetched<br/>    `PRE_PROPERTIES_FETCH` - action when properties are about to be fetched (and checked if they should be fetched)<br/>    `FETCHED_PROPERTIES` - action when properties were fetched<br/>    `PRE_FALLBACK_USE` - action on before any fallback use<br/>    `PLAYER_DATA_FETCHED` - last action when player's UUID and/or properties were fetched | *required*   |
 | allow-player-to-join       | Should the player be allowed to join (this is forceful option, meaning if it's true, no matter what, the player will be able to join, if false - instant disconnect, null - allow plugin to decide internally)                                                                                                                                                                                                                                                                                                                                                                      | null         |
 | apply-properties           | Should properties be applied for the player                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | true         |
 | require-properties         | Should properties be required to be requested and applied (disconnect if no properties or fallback could be used)                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | null         |
 | disconnect-message         | Custom disconnect message if `allow-player-to-join` is set to false                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | null         |
-| message-to-console         | Send custom message to console (extra debugging?)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | null         |
+| message-to-console         | Send custom message to console                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | null         |
 | console-message-type       | Message type to send to console (INFO/WARNING/ERROR)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | INFO         |
 | conditions-mode            | Message type to send to console (AND / OR)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | AND          |
 | ignore-conditions-case     | Should conditions ignore placeholder value casing                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | false        |
